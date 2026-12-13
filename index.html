@@ -1,46 +1,69 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xbox One Ultdev</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Console</title>
 <style>
-:root{--g:#00f52b;--glass:rgba(0,18,7,.76)}*{box-sizing:border-box}body{margin:0;background:#001006;color:#fff;font-family:Arial,Helvetica,sans-serif}.app{min-height:100vh;display:flex}.sidebar{width:335px;flex:0 0 335px;background:rgba(0,8,3,.97);border-right:3px solid var(--g);padding:18px;display:flex;flex-direction:column;z-index:2}.brand{display:flex;align-items:center;gap:12px;color:var(--g);font-size:27px;font-weight:800;margin:0 12px 25px}.brandmark{font-size:48px}.profile{text-align:center;margin-bottom:20px}.avatar{width:145px;height:145px;border:5px solid var(--g);border-radius:50%;object-fit:cover;background:#092b12}.profile h2{font-size:24px;margin:7px 0 3px}.status{font-size:16px;color:#ddd}.status b{color:var(--g)}nav{display:grid;gap:5px}nav button{border:0;background:transparent;color:#fff;text-align:left;padding:11px 14px;border-radius:7px;font-size:17px;cursor:pointer}nav button:hover,nav button.active{background:var(--g);color:#001b08}.ico{display:inline-block;width:34px;font-size:20px}.sidefoot{margin-top:auto;border-top:3px solid var(--g);padding:18px 8px 4px;display:flex;align-items:center;gap:15px;font-size:18px}.sidefoot .brandmark{color:var(--g)}.main{position:relative;flex:1;min-width:0;padding:25px 28px;overflow:hidden}.wall{position:fixed;z-index:-2;inset:0 0 0 335px;background:#001407 url('fundo-kakashi.jpg') center top/cover no-repeat}.wall:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.45) 40%,rgba(0,0,0,.8))}.top{height:45px;display:flex;justify-content:flex-end;align-items:center;gap:24px;font-size:23px;margin-bottom:255px}.top button{background:none;border:0;color:white;font-size:24px;cursor:pointer}.page{display:none;position:relative}.page.active{display:block}.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.tile{min-height:184px;border:1.5px solid var(--g);border-radius:13px;background:var(--glass);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;color:#fff;text-decoration:none;cursor:pointer;transition:.18s}.tile:hover,.game:hover{box-shadow:0 0 18px #00ed3b;transform:translateY(-3px)}.symbol{font-size:49px;margin-bottom:8px}.tile strong{font-size:19px}.tile small{font-size:15px;margin-top:7px}.heading{font-size:23px;margin:19px 0 12px}.heading:before{content:'';display:inline-block;width:11px;height:35px;background:var(--g);border-radius:5px;vertical-align:middle;margin-right:14px}.games{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.game{height:166px;border:1px solid var(--g);border-radius:10px;overflow:hidden;background:rgba(0,0,0,.83);color:#fff;text-decoration:none;text-align:center;display:flex;flex-direction:column;transition:.18s}.game img{width:100%;height:128px;object-fit:cover;background:#071b0d}.game strong{font-size:14px;padding:7px}.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:29px}.bottom .tile{min-height:105px;flex-direction:row;gap:16px}.bottom .symbol{font-size:46px;margin:0}.bottom .tile div{text-align:left}.subpage h1{font-size:30px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.settings{max-width:650px;background:rgba(0,15,5,.9);border:1px solid var(--g);border-radius:14px;padding:20px}.settings label{display:block;margin:15px 0 7px}.settings input{width:100%;padding:11px;background:#071b0d;color:#fff;border:1px solid var(--g);border-radius:7px}.action{background:var(--g);border:0;border-radius:7px;padding:11px 17px;font-weight:bold;margin-top:10px;cursor:pointer}.note{font-size:13px;color:#c8ddcd}.search{width:100%;max-width:500px;padding:13px;background:#071b0d;color:white;border:1px solid var(--g);border-radius:8px}
-@media(max-width:900px){.sidebar{width:245px;flex-basis:245px;padding:12px}.brand{font-size:20px}.avatar{width:105px;height:105px}.wall{left:245px}.main{padding:16px}.top{margin-bottom:180px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:580px){.app{display:block}.sidebar{width:100%;border-right:0;border-bottom:2px solid var(--g)}.brand{justify-content:center;margin:0 0 8px}.profile{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px}.avatar{width:55px;height:55px;border-width:2px}.profile h2{font-size:17px}.status{font-size:12px}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap;font-size:12px;padding:9px}.ico{width:auto;margin-right:4px}.sidefoot{display:none}.wall{inset:0}.main{padding:12px}.top{margin-bottom:135px;height:28px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tile{min-height:130px}.tile strong{font-size:15px}.tile small{font-size:12px}.games{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.game{height:130px}.game img{height:98px}.bottom{grid-template-columns:1fr;gap:8px;margin-top:15px}.bottom .tile{min-height:75px}}
-</style></head>
-<body><div class="app"><div class="wall" id="wall"></div><aside class="sidebar"><div class="brand"><span class="brandmark">ⓧ</span><span>XBOX ONE<br>ULTDEV</span></div><div class="profile"><img id="avatar" class="avatar" alt="Avatar" src="ultdev-avatar.jpg"><div><h2 id="profileName">UltjozXdev</h2><div class="status"><b>●</b> Online • Perfil privado</div></div></div>
-<nav><button class="active" data-page="home"><span class="ico">◆</span>Início</button><button data-page="library"><span class="ico">▦</span>Minha biblioteca</button><button data-page="search"><span class="ico">⌕</span>Pesquisar jogos</button><button data-page="favorites"><span class="ico">★</span>Favoritos</button><button data-page="recent"><span class="ico">◷</span>Jogados recentemente</button><button data-page="cloud"><span class="ico">☁</span>Ultdev Cloud</button><button data-page="deals"><span class="ico">◆</span>Ultdev Deals</button><button data-page="apps"><span class="ico">▦</span>Aplicativos</button><button data-page="cinema"><span class="ico">▣</span>Cinema e animes</button><button data-page="browser"><span class="ico">◎</span>Ultdev Browser</button><button data-page="settings"><span class="ico">⚙</span>Configurações</button></nav><div class="sidefoot"><span class="brandmark">ⓧ</span><div>Xbox One Ultdev<br><small>Sua central de jogos</small></div></div></aside>
-<main class="main"><div class="top"><button onclick="show('search')">⌕</button><button onclick="show('library')">🎮</button><button onclick="show('settings')">⚙</button><span id="clock">--:--</span></div>
-<section class="page active" id="home"><div class="tiles"><a class="tile" href="https://www.xbox.com/pt-BR/play" target="_blank"><span class="symbol">ⓧ</span><strong>Xbox Cloud<br>Gaming</strong><small>Jogue na nuvem!</small></a><a class="tile" href="https://store.steampowered.com/" target="_blank"><span class="symbol">🔵</span><strong>Steam</strong><small>Grandes ofertas!</small></a><a class="tile" href="https://store.epicgames.com/pt-BR/" target="_blank"><span class="symbol">⬡</span><strong>Epic Games</strong><small>Jogos grátis!</small></a><a class="tile" href="https://www.minecraft.net/" target="_blank"><span class="symbol">🟩</span><strong>Minecraft</strong><small>Construa seu mundo!</small></a><a class="tile" href="https://www.roblox.com/" target="_blank"><span class="symbol">🔴</span><strong>Roblox</strong><small>Entre agora!</small></a></div><h2 class="heading">Jogos em destaque</h2><div class="games" id="featured"></div><div class="bottom"><a class="tile" href="https://open.spotify.com/" target="_blank"><span class="symbol">🟢</span><div><strong>Spotify</strong><small>Suas músicas favoritas</small></div></a><a class="tile" href="https://www.crunchyroll.com/pt-br" target="_blank"><span class="symbol">🎬</span><div><strong>Cinema e Animes</strong><small>Filmes e animes</small></div></a><button class="tile" onclick="show('settings')"><span class="symbol">⚙</span><div><strong>Configurações</strong><small>Personalize o Ultdev</small></div></button></div></section>
-<section class="page subpage" id="library"><h1>Minha biblioteca</h1><div class="grid" id="allGames"></div></section><section class="page subpage" id="search"><h1>Pesquisar jogos</h1><input class="search" id="searchBox" placeholder="Digite o nome de um jogo"><div class="grid" id="searchResults" style="margin-top:16px"></div></section><section class="page subpage" id="favorites"><h1>Favoritos ★</h1><div class="grid" id="favoriteGames"></div></section><section class="page subpage" id="recent"><h1>Jogados recentemente</h1><div class="grid" id="recentGames"></div></section>
-<section class="page subpage" id="cloud"><h1>Ultdev Cloud ☁</h1><div class="grid"><a class="tile" href="https://www.xbox.com/pt-BR/play" target="_blank"><span class="symbol">ⓧ</span><strong>Xbox Cloud Gaming</strong></a><a class="tile" href="https://www.nvidia.com/pt-br/geforce-now/" target="_blank"><span class="symbol">🎮</span><strong>GeForce NOW</strong></a><a class="tile" href="https://www.boosteroid.com/" target="_blank"><span class="symbol">☁</span><strong>Boosteroid</strong></a></div><p class="note">Catálogo, disponibilidade e assinatura dependem de cada serviço.</p></section>
-<section class="page subpage" id="deals"><h1>Ultdev Deals</h1><div class="grid"><a class="tile" href="https://store.epicgames.com/pt-BR/free-games" target="_blank"><span class="symbol">🎁</span><strong>Jogos grátis Epic</strong></a><a class="tile" href="https://store.steampowered.com/" target="_blank"><span class="symbol">🔵</span><strong>Ofertas Steam</strong></a><a class="tile" href="https://www.xbox.com/pt-BR/games/store" target="_blank"><span class="symbol">ⓧ</span><strong>Xbox Store</strong></a></div></section>
-<section class="page subpage" id="apps"><h1>Aplicativos</h1><div class="grid"><a class="tile" href="https://open.spotify.com/" target="_blank"><span class="symbol">🟢</span><strong>Spotify</strong></a><a class="tile" href="https://www.youtube.com/" target="_blank"><span class="symbol">▶️</span><strong>YouTube</strong></a><a class="tile" href="https://www.tiktok.com/" target="_blank"><span class="symbol">♪</span><strong>TikTok</strong></a><a class="tile" href="https://www.netflix.com/" target="_blank"><span class="symbol">🎬</span><strong>Netflix</strong></a><a class="tile" href="https://www.twitch.tv/" target="_blank"><span class="symbol">🟣</span><strong>Twitch</strong></a><a class="tile" href="https://discord.com/app" target="_blank"><span class="symbol">💬</span><strong>Discord</strong></a></div></section>
-<section class="page subpage" id="cinema"><h1>Cinema e Animes</h1><div class="grid"><a class="tile" href="https://www.crunchyroll.com/pt-br" target="_blank"><span class="symbol">🍥</span><strong>Crunchyroll</strong></a><a class="tile" href="https://pluto.tv/br" target="_blank"><span class="symbol">📺</span><strong>Pluto TV</strong></a><a class="tile" href="https://watch.plex.tv/" target="_blank"><span class="symbol">🎞️</span><strong>Plex</strong></a></div></section>
-<section class="page subpage" id="browser"><h1>Ultdev Browser</h1><div class="settings"><label>Pesquisar ou endereço</label><input id="urlBox" placeholder="Digite um site ou pesquisa"><button class="action" onclick="openSite()">Abrir</button><p class="note">Alguns sites bloqueiam a abertura dentro de outros sites.</p></div></section>
-<section class="page subpage" id="settings"><h1>Personalização</h1><div class="settings"><label>Nome do perfil</label><input id="nameBox" value="UltjozXdev" maxlength="24"><button class="action" onclick="saveName()">Salvar nome</button><label>Foto de perfil</label><input type="file" id="avatarFile" accept="image/*"><label>Imagem de fundo</label><input type="file" id="wallFile" accept="image/*"><p class="note">Escolha suas imagens na galeria do Android. Para manter a foto de fundo desta demonstração, deixe o arquivo fundo-kakashi.jpg na mesma pasta do index.html.</p><button class="action" onclick="resetPrefs()">Restaurar padrão</button></div></section>
-</main></div>
-<script>
-const games=[
-{name:'Sally Face',img:'https://cdn.akamai.steamstatic.com/steam/apps/541570/header.jpg',url:'https://store.steampowered.com/app/541570/Sally_Face/'},
-{name:'Fortnite',img:'',url:'https://www.fortnite.com/'},
-{name:'GTA V',img:'https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg',url:'https://store.steampowered.com/app/271590/Grand_Theft_Auto_V/'},
-{name:'Minecraft',img:'',url:'https://www.minecraft.net/'},
-{name:'Roblox',img:'',url:'https://www.roblox.com/'},
-{name:'Call of Duty',img:'https://cdn.akamai.steamstatic.com/steam/apps/1938090/header.jpg',url:'https://www.callofduty.com/'},
-{name:'Rocket League',img:'https://cdn.akamai.steamstatic.com/steam/apps/252950/header.jpg',url:'https://www.rocketleague.com/'},
-{name:'Among Us',img:'https://cdn.akamai.steamstatic.com/steam/apps/945360/header.jpg',url:'https://store.steampowered.com/app/945360/Among_Us/'},
-{name:'Terraria',img:'https://cdn.akamai.steamstatic.com/steam/apps/105600/header.jpg',url:'https://store.steampowered.com/app/105600/Terraria/'},
-{name:'Brawlhalla',img:'https://cdn.akamai.steamstatic.com/steam/apps/291550/header.jpg',url:'https://www.brawlhalla.com/'}
-];
-function card(g,host){let a=document.createElement('a');a.className='game';a.href=g.url;a.target='_blank';let im=document.createElement('img');im.src=g.img;im.alt=g.name+' capa oficial';if(!g.img)im.style.display='none';im.onerror=()=>{im.style.display='none';a.style.background='linear-gradient(145deg,#14552a,#030b05)'};let t=document.createElement('strong');t.textContent=g.name;a.append(im,t);a.addEventListener('click',()=>{let r=JSON.parse(localStorage.getItem('udRecent')||'[]');localStorage.setItem('udRecent',JSON.stringify([g.name,...r.filter(x=>x!==g.name)].slice(0,10)))});host.append(a)}
-function fill(host,list){host.innerHTML='';list.forEach(g=>card(g,host))}fill(document.getElementById('featured'),games.slice(0,6));fill(document.getElementById('allGames'),games);
-function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='favorites'){let f=JSON.parse(localStorage.getItem('udFav')||'[]');fill(document.getElementById('favoriteGames'),games.filter(g=>f.includes(g.name)))}if(id==='recent'){let r=JSON.parse(localStorage.getItem('udRecent')||'[]');fill(document.getElementById('recentGames'),r.map(n=>games.find(g=>g.name===n)).filter(Boolean))}}
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.page));document.getElementById('searchBox').oninput=e=>fill(document.getElementById('searchResults'),games.filter(g=>g.name.toLowerCase().includes(e.target.value.toLowerCase())));
-function saveName(){let n=document.getElementById('nameBox').value.trim()||'UltjozXdev';localStorage.setItem('udName',n);document.getElementById('profileName').textContent=n}
-function loadFile(input,key,apply){input.onchange=()=>{let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{localStorage.setItem(key,r.result);apply(r.result)}catch(e){alert('Imagem muito grande. Escolha uma imagem menor.')}};r.readAsDataURL(f)}}
-loadFile(document.getElementById('avatarFile'),'udAvatar',v=>document.getElementById('avatar').src=v);loadFile(document.getElementById('wallFile'),'udWall',v=>document.getElementById('wall').style.backgroundImage=`url('${v}')`);
-function resetPrefs(){['udName','udAvatar','udWall'].forEach(k=>localStorage.removeItem(k));location.reload()}
-function openSite(){let v=document.getElementById('urlBox').value.trim();if(!v)return;if(!/^https?:\/\//i.test(v))v='https://www.google.com/search?q='+encodeURIComponent(v);window.open(v,'_blank')}
-if(localStorage.udName){document.getElementById('profileName').textContent=localStorage.udName;document.getElementById('nameBox').value=localStorage.udName}if(localStorage.udAvatar)document.getElementById('avatar').src=localStorage.udAvatar;if(localStorage.udWall)document.getElementById('wall').style.backgroundImage=`url('${localStorage.udWall}')`;
-function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,15000);
-</script></body></html>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial; }
+body {
+  background: #0f0f1a;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+}
+h1 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 10px #4488ff;
+}
+.menu {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.btn {
+  padding: 22px;
+  border: none;
+  border-radius: 16px;
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  text-align: center;
+}
+.btn:active { transform: scale(0.95); }
+.fortnite { background: linear-gradient(135deg,#7b2ff7,#f107a3); }
+.minecraft { background: linear-gradient(135deg,#3a7d44,#6ab04c); }
+.undertale { background: linear-gradient(135deg,#000000,#444444); }
+.sally { background: linear-gradient(135deg,#2b1055,#7597de); }
+.hollow { background: linear-gradient(135deg,#1a1a2e,#16213e); }
+</style>
+</head>
+<body>
+  <h1>🎮 MEU CONSOLE</h1>
+  <div class="menu">
+    <button class="btn fortnite" onclick="window.location.href='https://www.epicgames.com/fortnite/mobile/pt-BR'">
+      🔫 FORTNITE
+    </button>
+    <button class="btn minecraft" onclick="window.location.href='https://www.minecraft.net/pt-br/download'">
+      ⛏️ MINECRAFT
+    </button>
+    <button class="btn undertale" onclick="window.location.href='https://undertale.com/'">
+      ❤️ UNDERTALE
+    </button>
+    <button class="btn sally" onclick="window.location.href='https://www.sallyfacegame.com/'">
+      👻 SALLY FACE
+    </button>
+    <button class="btn hollow" onclick="window.location.href='https://www.hollowknight.com/'">
+      🐛 HOLLOW KNIGHT
+    </button>
+  </div>
+</body>
+</html>
