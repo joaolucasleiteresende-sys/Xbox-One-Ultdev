@@ -3,319 +3,260 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#107c10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Xbox One Ultdev</title>
 <style>
+:root{--green:#00e52e;--bg:#080b09}
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{background:#080808;border-bottom:3px solid #107c10;padding:16px;display:flex;justify-content:space-between;align-items:center}
-header b{font-size:20px}
-header span{color:#42db50}
-nav{display:flex;gap:7px;padding:12px;background:#1b1b1b;overflow-x:auto;position:sticky;top:0;z-index:5}
-button{border:0;border-radius:5px;padding:11px 14px;background:#303030;color:white;font-weight:bold;cursor:pointer}
-button:hover,.selected{background:#107c10}
-main{max-width:1150px;margin:auto;padding:16px}
-.page{display:none}.page.active{display:block}
-.hero{padding:25px;border-radius:12px;background:linear-gradient(120deg,#075b18,#101010);margin-bottom:22px}
-.hero h1{font-size:29px}
-h2{margin-top:26px}
-input,select{width:100%;padding:13px;margin:10px 0 16px;border:1px solid #444;border-radius:6px;background:#222;color:white;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}
-.card{background:#202020;border:1px solid #333;border-radius:9px;overflow:hidden;display:flex;flex-direction:column}
-.cover{height:175px;width:100%;object-fit:cover;background:linear-gradient(135deg,#17642a,#111);display:flex;align-items:center;justify-content:center;text-align:center;font-size:40px}
-.cover.fallback{padding:10px}
-.cover.fallback span{font-size:16px;font-weight:bold}
-.cardbody{padding:11px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{font-size:15px;margin:0}
-.card p{font-size:12px;color:#bbb;margin:0}
-.actions{display:flex;gap:6px;margin-top:auto}
-.actions button{flex:1;padding:9px 5px;font-size:12px}
-.play{background:#107c10}
-.small{font-size:12px;color:#aaa;line-height:1.5}
-#viewer{background:#191919;padding:15px;border-radius:10px}
-#viewer iframe{width:100%;height:62vh;min-height:300px;background:#080808;border:1px solid #444;border-radius:8px}
-.viewer-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-footer{text-align:center;padding:28px;color:#888;font-size:12px}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif;background-size:cover;background-position:center;background-attachment:fixed}
+header{padding:18px;display:flex;align-items:center;justify-content:space-between;background:#050805eF;border-bottom:1px solid #00e52e}
+.logo{font-size:25px;font-weight:bold}.logo span{color:var(--green)}
+.profile{display:flex;align-items:center;gap:10px}
+.avatar{width:48px;height:48px;border-radius:50%;border:2px solid var(--green);object-fit:cover;background:#17351c}
+nav{display:flex;gap:8px;padding:12px;overflow-x:auto;background:#080b09}
+nav button,.btn{background:#17251a;color:white;border:1px solid #087d24;padding:12px 16px;border-radius:9px;cursor:pointer}
+nav button:hover,.btn:hover{background:var(--green);color:black}
+main{padding:18px;max-width:1200px;margin:auto}
+h2{color:var(--green)}
+.section{display:none}.section.active{display:block}
+.hero{padding:35px;border:1px solid var(--green);border-radius:15px;background:linear-gradient(120deg,#002b12dd,#071008dd)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.card{background:#111b14;border:1px solid #176b2b;border-radius:12px;padding:17px;text-align:center;cursor:pointer;min-height:120px}
+.card:hover{border-color:var(--green);transform:translateY(-3px)}
+.card .emoji{font-size:35px;display:block;margin-bottom:10px}
+input{padding:12px;border-radius:8px;border:1px solid #278b3c;background:#101710;color:white;max-width:100%}
+#playerBox{background:#000;border:1px solid var(--green);border-radius:12px;padding:10px}
+#gameFrame{width:100%;height:65vh;border:0;background:#111}
+#playerBox:fullscreen{padding:0;border:0}
+#playerBox:fullscreen #gameFrame{height:100vh}
+.small{color:#aaa;font-size:13px}
+.preview{width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid var(--green);background:#18351d}
+.wallpaper{width:100%;height:90px;border-radius:10px;border:1px solid #477b50}
+footer{text-align:center;color:#888;padding:25px}
 </style>
 </head>
 <body>
 
 <header>
-<b>🟩 XBOX ONE <span>ULTDEV</span></b>
-<span>👤 UltjozXdev</span>
+  <div class="logo">XBOX ONE <span>ULTDEV</span></div>
+  <div class="profile">
+    <img id="headerAvatar" class="avatar" alt="Perfil">
+    <strong id="headerName">Ultdev Gamer</strong>
+  </div>
 </header>
 
 <nav>
-<button onclick="page('home')">⌂ Início</button>
-<button onclick="page('games')">🎮 Biblioteca</button>
-<button onclick="page('apps')">📱 Aplicativos</button>
-<button onclick="page('cinema')">🍿 Cinema</button>
-<button onclick="page('favorites')">⭐ Favoritos</button>
+  <button onclick="show('home')">🏠 Início</button>
+  <button onclick="show('games')">🎮 Jogos</button>
+  <button onclick="show('apps')">📱 Aplicativos</button>
+  <button onclick="show('player')">🕹️ Player</button>
+  <button onclick="show('favorites')">⭐ Favoritos</button>
+  <button onclick="show('custom')">🎨 Personalizar</button>
 </nav>
 
 <main>
-
-<section id="home" class="page active">
-<div class="hero">
-<p>SEU CONSOLE PORTÁTIL</p>
-<h1>Bem-vindo ao Ultdev</h1>
-<p>Jogos, aplicativos, filmes, séries e animes em um só lugar.</p>
-<button class="play" onclick="page('games')">Abrir biblioteca</button>
-</div>
-<h2>🔥 Jogos em destaque</h2>
-<div class="grid" id="featured"></div>
-<h2>📱 Aplicativos</h2>
-<div class="grid" id="homeApps"></div>
-<h2>🍿 Cinema</h2>
-<div class="grid" id="homeCinema"></div>
+<section id="home" class="section active">
+  <div class="hero">
+    <h1>Bem-vindo ao <span style="color:#00e52e">Ultdev!</span></h1>
+    <p>Seus jogos, aplicativos e entretenimento em um só lugar.</p>
+    <button class="btn" onclick="show('games')">Explorar jogos 🎮</button>
+  </div>
+  <h2>⭐ Destaques</h2>
+  <div class="cards">
+    <div class="card" onclick="openGame('https://play2048.co/')"><span class="emoji">🔢</span>2048</div>
+    <div class="card" onclick="openGame('https://chromedino.com/')"><span class="emoji">🦖</span>Dino Game</div>
+    <div class="card" onclick="openGame('https://hextris.io/')"><span class="emoji">🔷</span>Hextris</div>
+    <div class="card" onclick="openApp('https://www.youtube.com/')"><span class="emoji">▶️</span>YouTube</div>
+  </div>
 </section>
 
-<section id="games" class="page">
-<h1>🎮 Minha biblioteca</h1>
-<input id="gameSearch" placeholder="Pesquisar jogos..." oninput="renderGames()">
-<div class="grid" id="gameList"></div>
+<section id="games" class="section">
+  <h2>🎮 Catálogo de jogos</h2>
+  <input id="searchGame" placeholder="Pesquisar jogos..." oninput="filterGames()">
+  <p class="small">Jogos e páginas de jogos para navegador. Alguns podem abrir fora do Ultdev.</p>
+  <div class="cards" id="gameCards">
+    <div class="card" data-name="2048" onclick="openGame('https://play2048.co/')"><span class="emoji">🔢</span>2048</div>
+    <div class="card" data-name="dino" onclick="openGame('https://chromedino.com/')"><span class="emoji">🦖</span>Dino Game</div>
+    <div class="card" data-name="hextris" onclick="openGame('https://hextris.io/')"><span class="emoji">🔷</span>Hextris</div>
+    <div class="card" data-name="poki" onclick="openGame('https://poki.com/')"><span class="emoji">🎮</span>Poki</div>
+    <div class="card" data-name="crazygames" onclick="openGame('https://www.crazygames.com/')"><span class="emoji">🕹️</span>CrazyGames</div>
+    <div class="card" data-name="itch io" onclick="openGame('https://itch.io/games/html5')"><span class="emoji">👾</span>Jogos HTML5</div>
+  </div>
 </section>
 
-<section id="apps" class="page">
-<h1>📱 Aplicativos</h1>
-<input id="appSearch" placeholder="Pesquisar aplicativos..." oninput="renderApps()">
-<div class="grid" id="appList"></div>
+<section id="apps" class="section">
+  <h2>📱 Aplicativos</h2>
+  <div class="cards">
+    <div class="card" onclick="openApp('https://www.youtube.com/')"><span class="emoji">▶️</span>YouTube</div>
+    <div class="card" onclick="openApp('https://open.spotify.com/')"><span class="emoji">🎵</span>Spotify</div>
+    <div class="card" onclick="openApp('https://www.netflix.com/')"><span class="emoji">🎬</span>Netflix</div>
+    <div class="card" onclick="openApp('https://www.twitch.tv/')"><span class="emoji">🟣</span>Twitch</div>
+    <div class="card" onclick="openApp('https://www.roblox.com/')"><span class="emoji">🎲</span>Roblox</div>
+    <div class="card" onclick="openApp('https://www.crunchyroll.com/')"><span class="emoji">🍥</span>Crunchyroll</div>
+  </div>
+  <p class="small">Os aplicativos abrem seus sites oficiais. Alguns exigem login ou assinatura.</p>
 </section>
 
-<section id="cinema" class="page">
-<h1>🍿 Ultdev Cinema</h1>
-<p class="small">Filmes, séries e animes. A disponibilidade depende dos serviços oficiais.</p>
-<h2>🎬 Serviços de filmes e séries</h2>
-<div class="grid" id="cinemaServices"></div>
-<h2>🍥 Animes de 2026</h2>
-<p class="small">Até 100 resultados, carregados em páginas de 25.</p>
-<input id="animeSearch" placeholder="Pesquisar anime..." oninput="renderAnime()">
-<p class="small" id="animeStatus">Toque em carregar para buscar animes de 2026.</p>
-<div class="grid" id="animeList"></div>
-<button id="animeMore" class="play" onclick="loadAnime()">Carregar animes</button>
+<section id="player" class="section">
+  <h2>🕹️ Player Ultdev</h2>
+  <div id="playerBox">
+    <iframe id="gameFrame" title="Player Ultdev" allow="fullscreen; autoplay; gamepad"></iframe>
+    <button class="btn" onclick="fullscreen()">⛶ Tela cheia</button>
+    <button class="btn" onclick="openCurrent()">Abrir página original ↗</button>
+  </div>
+  <p class="small">Se o site bloquear a incorporação, use Abrir página original.</p>
 </section>
 
-<section id="favorites" class="page">
-<h1>⭐ Meus favoritos</h1>
-<div class="grid" id="favoriteList"></div>
+<section id="favorites" class="section">
+  <h2>⭐ Favoritos</h2>
+  <div class="cards" id="favoriteCards"></div>
+  <p class="small">Os favoritos são salvos neste navegador.</p>
 </section>
 
-<section id="player" class="page">
-<h1>🎮 Central Ultdev</h1>
-<div id="viewer">
-<h2 id="viewerTitle">Conteúdo selecionado</h2>
-<iframe id="frame" src="about:blank" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-<div class="viewer-actions">
-<button class="play" onclick="openOfficial()">↗ Abrir site oficial</button>
-<button onclick="closeViewer()">Voltar</button>
-</div>
-<p class="small" id="viewerNote">Se o site bloquear a exibição incorporada, use Abrir site oficial.</p>
-</div>
-</section>
+<section id="custom" class="section">
+  <h2>🎨 Personalizar Ultdev</h2>
+  <h3>Nome do perfil</h3>
+  <input id="nameInput" placeholder="Digite seu nome">
+  <button class="btn" onclick="saveName()">Salvar nome</button>
 
+  <h3>Foto de perfil</h3>
+  <img id="avatarPreview" class="preview" alt="Prévia do avatar">
+  <p><input type="file" accept="image/*" onchange="uploadAvatar(event)"></p>
+
+  <h3>Avatares estilo anime</h3>
+  <div class="cards" id="avatars">
+    <div class="card" onclick="presetAvatar('⚔️')"><span class="emoji">⚔️</span>Guerreiro</div>
+    <div class="card" onclick="presetAvatar('🥷')"><span class="emoji">🥷</span>Ninja</div>
+    <div class="card" onclick="presetAvatar('🧙')"><span class="emoji">🧙</span>Mago</div>
+    <div class="card" onclick="presetAvatar('👾')"><span class="emoji">👾</span>Gamer</div>
+    <div class="card" onclick="presetAvatar('🌸')"><span class="emoji">🌸</span>Anime</div>
+    <div class="card" onclick="presetAvatar('🔥')"><span class="emoji">🔥</span>Fogo</div>
+  </div>
+
+  <h3>Fundos estilo anime</h3>
+  <div class="cards">
+    <div class="card" onclick="presetBg('linear-gradient(120deg,#001b35,#075b9b,#050510)')"><div class="wallpaper" style="background:linear-gradient(120deg,#001b35,#075b9b,#050510)"></div>Anime azul</div>
+    <div class="card" onclick="presetBg('linear-gradient(120deg,#001b08,#00a52b,#020702)')"><div class="wallpaper" style="background:linear-gradient(120deg,#001b08,#00a52b,#020702)"></div>Anime verde</div>
+    <div class="card" onclick="presetBg('linear-gradient(120deg,#24002f,#9b1b88,#08020d)')"><div class="wallpaper" style="background:linear-gradient(120deg,#24002f,#9b1b88,#08020d)"></div>Anime roxo</div>
+    <div class="card" onclick="presetBg('linear-gradient(120deg,#280000,#a51c1c,#080202)')"><div class="wallpaper" style="background:linear-gradient(120deg,#280000,#a51c1c,#080202)"></div>Anime vermelho</div>
+  </div>
+  <h3>Usar foto da galeria como fundo</h3>
+  <input type="file" accept="image/*" onchange="uploadBackground(event)">
+  <p><button class="btn" onclick="resetCustom()">Restaurar padrão</button></p>
+  <p class="small">Os avatares e fundos acima são opções ilustrativas em estilo anime. Você também pode escolher artes da sua galeria.</p>
+</section>
 </main>
 
-<footer>
-Xbox One Ultdev<br>
-Criado por João Lucas L.R<br>
-Assistência de desenvolvimento: ChatGPT
-</footer>
+<footer>Xbox One Ultdev • Jogos e entretenimento</footer>
 
 <script>
-const games=[
-["Fortnite","🎯","https://www.fortnite.com/","https://www.fortnite.com/"],
-["Minecraft","⛏️","https://www.minecraft.net/","https://www.minecraft.net/"],
-["Minecraft Java","⛏️","https://pojavlauncherteam.github.io/","https://pojavlauncherteam.github.io/"],
-["Roblox","🟥","https://www.roblox.com/","https://www.roblox.com/"],
-["GTA V","🚗","https://www.rockstargames.com/gta-v","https://www.rockstargames.com/gta-v"],
-["GTA VI","🚘","https://www.rockstargames.com/","https://www.rockstargames.com/"],
-["Sally Face","👁️","https://store.steampowered.com/app/541570/","https://cdn.cloudflare.steamstatic.com/steam/apps/541570/library_600x900.jpg"],
-["Forza Horizon 5","🏎️","https://forza.net/","https://forza.net/"],
-["Halo Infinite","🪖","https://www.halowaypoint.com/","https://www.halowaypoint.com/"],
-["Rocket League","⚽","https://www.rocketleague.com/","https://www.rocketleague.com/"],
-["Fall Guys","🍬","https://www.fallguys.com/","https://www.fallguys.com/"],
-["Call of Duty","🎖️","https://www.callofduty.com/","https://www.callofduty.com/"],
-["EA Sports FC","⚽","https://www.ea.com/games/ea-sports-fc","https://www.ea.com/games/ea-sports-fc"],
-["Among Us","🚀","https://www.innersloth.com/games/among-us/","https://cdn.cloudflare.steamstatic.com/steam/apps/945360/library_600x900.jpg"],
-["Stumble Guys","🏃","https://www.stumbleguys.com/","https://www.stumbleguys.com/"],
-["Brawlhalla","⚔️","https://www.brawlhalla.com/","https://www.brawlhalla.com/"],
-["Genshin Impact","🌌","https://genshin.hoyoverse.com/","https://genshin.hoyoverse.com/"],
-["Honkai Star Rail","🚆","https://hsr.hoyoverse.com/","https://hsr.hoyoverse.com/"],
-["Terraria","🌳","https://terraria.org/","https://cdn.cloudflare.steamstatic.com/steam/apps/105600/library_600x900.jpg"],
-["Cuphead","☕","https://www.cupheadgame.com/","https://cdn.cloudflare.steamstatic.com/steam/apps/268910/library_600x900.jpg"],
-["The Sims 4","🏡","https://www.ea.com/games/the-sims/the-sims-4","https://www.ea.com/games/the-sims/the-sims-4"],
-["Red Dead Redemption 2","🤠","https://www.rockstargames.com/reddeadredemption2","https://www.rockstargames.com/reddeadredemption2"],
-["Resident Evil","🧟","https://www.residentevil.com/","https://www.residentevil.com/"],
-["Poppy Playtime","🧸","https://www.mobentertainment.com/","https://www.mobentertainment.com/"],
-["Stardew Valley","🌻","https://www.stardewvalley.net/","https://cdn.cloudflare.steamstatic.com/steam/apps/413150/library_600x900.jpg"],
-["Plants vs Zombies","🌻","https://www.ea.com/ea-studios/popcap/plants-vs-zombies","https://www.ea.com/ea-studios/popcap/plants-vs-zombies"],
-["PUBG Mobile","🪖","https://www.pubgmobile.com/","https://www.pubgmobile.com/"],
-["Asphalt Legends","🏁","https://asphaltlegends.com/","https://asphaltlegends.com/"],
-["League of Legends","🛡️","https://www.leagueoflegends.com/","https://www.leagueoflegends.com/"],
-["Valorant","🎯","https://playvalorant.com/","https://playvalorant.com/"],
-["Sonic","💨","https://www.sonicthehedgehog.com/","https://www.sonicthehedgehog.com/"],
-["Pokémon","⚡","https://www.pokemon.com/","https://www.pokemon.com/"]
-];
+let currentUrl='';
+let favorites=JSON.parse(localStorage.getItem('ultdevFavorites')||'[]');
 
-const apps=[
-["TikTok","♪","https://www.tiktok.com/"],
-["Spotify","🎵","https://open.spotify.com/"],
-["YouTube","▶️","https://www.youtube.com/"],
-["Netflix","🎬","https://www.netflix.com/"],
-["Crunchyroll","🍥","https://www.crunchyroll.com/"],
-["Twitch","🟣","https://www.twitch.tv/"],
-["Discord","💬","https://discord.com/app"],
-["Xbox","🟢","https://www.xbox.com/"],
-["Google Play","▶️","https://play.google.com/store"],
-["Prime Video","📺","https://www.primevideo.com/"],
-["Disney+","✨","https://www.disneyplus.com/"],
-["Max","🎞️","https://www.max.com/"]
-];
-
-const services=[
-["Pluto TV","📺","https://pluto.tv/br/","Gratuito"],
-["Plex","🎬","https://www.plex.tv/pt/","Gratuito e pago"],
-["YouTube Filmes","▶️","https://www.youtube.com/movies","Aluguel e compra"],
-["Netflix","🔴","https://www.netflix.com/","Assinatura"],
-["Prime Video","📦","https://www.primevideo.com/","Assinatura"],
-["Disney+","✨","https://www.disneyplus.com/","Assinatura"],
-["Max","🎞️","https://www.max.com/","Assinatura"],
-["Crunchyroll","🍥","https://www.crunchyroll.com/","Animes"],
-["Tubi","📽️","https://tubitv.com/","Gratuito onde disponível"],
-["Mercado Play","🎥","https://play.mercadolivre.com.br/","Gratuito onde disponível"]
-];
-
-let favorites=JSON.parse(localStorage.getItem("ultdevFavorites")||"[]");
-let currentUrl="";
-let animePage=1,animeItems=[],animeDone=false,animeBusy=false;
-
-function page(id){
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- window.scrollTo(0,0);
- if(id==="favorites")renderFavorites();
+function show(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(id==='favorites')renderFavorites();
 }
-function makeCard(item,type){
- let [name,emoji,url,image,desc]=item;
- let key=type+"|"+name;
- let isFav=favorites.includes(key);
- let box=document.createElement("article");
- box.className="card";
- let cover;
- if(image && image.startsWith("http")){
-  cover=document.createElement("img");
-  cover.className="cover";
-  cover.src=image;
-  cover.alt="Imagem de "+name;
-  cover.loading="lazy";
-  cover.onerror=()=>{let fallback=document.createElement("div");fallback.className="cover fallback";fallback.textContent=emoji+" "+name;cover.replaceWith(fallback)};
+
+function openGame(url){
+ currentUrl=url;
+ document.getElementById('gameFrame').src=url;
+ show('player');
+}
+function openApp(url){window.open(url,'_blank','noopener');}
+function openCurrent(){if(currentUrl)window.open(currentUrl,'_blank','noopener');}
+function fullscreen(){
+ const box=document.getElementById('playerBox');
+ if(!document.fullscreenElement){
+  if(box.requestFullscreen)box.requestFullscreen();
+ }else if(document.exitFullscreen){document.exitFullscreen();}
+}
+function filterGames(){
+ const q=document.getElementById('searchGame').value.toLowerCase();
+ document.querySelectorAll('#gameCards .card').forEach(c=>{
+  c.style.display=c.dataset.name.includes(q)?'block':'none';
+ });
+}
+function saveName(){
+ const n=document.getElementById('nameInput').value.trim();
+ if(!n)return;
+ localStorage.setItem('ultdevName',n);
+ updateProfile();
+}
+function updateProfile(){
+ const n=localStorage.getItem('ultdevName')||'Ultdev Gamer';
+ document.getElementById('headerName').textContent=n;
+ document.getElementById('nameInput').value=n;
+ const avatar=localStorage.getItem('ultdevAvatar');
+ if(avatar && avatar.startsWith('data:')){
+  document.getElementById('headerAvatar').src=avatar;
+  document.getElementById('avatarPreview').src=avatar;
  }else{
-  cover=document.createElement("div");
-  cover.className="cover fallback";
-  cover.textContent=emoji+" "+name;
+  const emoji=avatar||'🎮';
+  document.getElementById('headerAvatar').src=makeAvatar(emoji);
+  document.getElementById('avatarPreview').src=makeAvatar(emoji);
  }
- let body=document.createElement("div");body.className="cardbody";
- let title=document.createElement("h3");title.textContent=name;
- let info=document.createElement("p");info.textContent=desc||type;
- let actions=document.createElement("div");actions.className="actions";
- let open=document.createElement("button");open.className="play";open.textContent="Abrir";
- open.onclick=()=>launch(url,name);
- let fav=document.createElement("button");fav.textContent=isFav?"★":"☆";
- fav.onclick=()=>toggleFavorite(key);
- actions.append(open,fav);body.append(title,info,actions);box.append(cover,body);
- return box;
 }
-function fill(id,items,type){
- const el=document.getElementById(id);el.innerHTML="";
- items.forEach(item=>el.appendChild(makeCard(item,type)));
+function makeAvatar(emoji){
+ return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150"><rect width="100%" height="100%" fill="#102c17"/><text x="50%" y="58%" font-size="85" text-anchor="middle">${emoji}</text></svg>`
+ );
 }
-function renderGames(){
- let q=document.getElementById("gameSearch").value.toLowerCase();
- fill("gameList",games.filter(x=>x[0].toLowerCase().includes(q)).map(x=>[x[0],x[1],x[2],x[3],"Jogo"]),"Jogo");
+function presetAvatar(emoji){
+ localStorage.setItem('ultdevAvatar',emoji);
+ updateProfile();
 }
-function renderApps(){
- let q=document.getElementById("appSearch").value.toLowerCase();
- fill("appList",apps.filter(x=>x[0].toLowerCase().includes(q)).map(x=>[x[0],x[1],x[2],"","Aplicativo"]),"Aplicativo");
+function uploadAvatar(e){
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  localStorage.setItem('ultdevAvatar',reader.result);
+  updateProfile();
+ };
+ reader.readAsDataURL(file);
 }
-function renderServices(){
- fill("cinemaServices",services.map(x=>[x[0],x[1],x[2],"",x[3]]),"Cinema");
+function presetBg(bg){
+ document.body.style.backgroundImage=bg;
+ localStorage.setItem('ultdevBg',bg);
 }
-function toggleFavorite(key){
- favorites=favorites.includes(key)?favorites.filter(x=>x!==key):[...favorites,key];
- localStorage.setItem("ultdevFavorites",JSON.stringify(favorites));
- renderAll();
+function uploadBackground(e){
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const bg='url("'+reader.result+'")';
+  document.body.style.backgroundImage=bg;
+  localStorage.setItem('ultdevBg',bg);
+ };
+ reader.readAsDataURL(file);
+}
+function resetCustom(){
+ localStorage.removeItem('ultdevBg');
+ localStorage.removeItem('ultdevAvatar');
+ localStorage.removeItem('ultdevName');
+ document.body.style.backgroundImage='';
+ updateProfile();
 }
 function renderFavorites(){
- let all=[
- ...games.map(x=>[x[0],x[1],x[2],x[3],"Jogo"]),
- ...apps.map(x=>[x[0],x[1],x[2],"","Aplicativo"]),
- ...services.map(x=>[x[0],x[1],x[2],"",x[3]])
- ];
- let chosen=all.filter(x=>favorites.includes(x[4]+"|"+x[0]));
- const el=document.getElementById("favoriteList");el.innerHTML="";
- if(!chosen.length){el.textContent="Você ainda não adicionou favoritos.";return}
- chosen.forEach(x=>el.appendChild(makeCard(x,x[4])));
-}
-function launch(url,name){
- currentUrl=url;
- document.getElementById("viewerTitle").textContent=name;
- document.getElementById("frame").src=url;
- page("player");
-}
-function openOfficial(){
- if(currentUrl)window.open(currentUrl,"_blank","noopener");
-}
-function closeViewer(){
- document.getElementById("frame").src="about:blank";
- page("home");
-}
-async function loadAnime(){
- if(animeBusy||animeDone)return;
- animeBusy=true;
- let status=document.getElementById("animeStatus");
- let button=document.getElementById("animeMore");
- status.textContent="Buscando animes de 2026...";
- button.disabled=true;
- try{
-  const url="https://api.jikan.moe/v4/anime?start_date=2026-01-01&end_date=2026-12-31&order_by=members&sort=desc&limit=25&sfw=true&page="+animePage;
-  const response=await fetch(url);
-  if(!response.ok)throw new Error("Falha na consulta");
-  const result=await response.json();
-  animeItems.push(...(result.data||[]));
-  animePage++;
-  animeDone=!result.pagination?.has_next_page||animeItems.length>=100;
-  renderAnime();
-  status.textContent=animeItems.length+" de até 100 animes carregados.";
-  button.style.display=animeDone?"none":"block";
- }catch(e){
-  status.textContent="Não foi possível carregar agora. Verifique a conexão e tente novamente.";
-  button.style.display="block";
- }
- animeBusy=false;button.disabled=false;
-}
-function renderAnime(){
- let q=document.getElementById("animeSearch").value.toLowerCase();
- const el=document.getElementById("animeList");el.innerHTML="";
- let found=animeItems.filter(x=>(x.title||"").toLowerCase().includes(q)||(x.title_english||"").toLowerCase().includes(q));
- found.forEach(anime=>{
-  let item=[anime.title,"🍥",anime.url,anime.images?.jpg?.large_image_url||"", "⭐ "+(anime.score??"Sem nota")];
-  let card=makeCard(item,"Anime");
-  let synopsis=document.createElement("p");
-  synopsis.textContent=anime.synopsis?anime.synopsis.slice(0,140)+"...":"Sinopse indisponível.";
-  card.querySelector(".cardbody").insertBefore(synopsis,card.querySelector(".actions"));
-  el.appendChild(card);
+ const el=document.getElementById('favoriteCards');
+ el.innerHTML='';
+ if(!favorites.length){el.innerHTML='<p>Nenhum favorito ainda.</p>';return;}
+ favorites.forEach(f=>{
+  const c=document.createElement('div');
+  c.className='card';
+  c.textContent=f.name;
+  c.onclick=()=>openGame(f.url);
+  el.appendChild(c);
  });
- if(!found.length&&animeItems.length)el.textContent="Nenhum anime encontrado.";
 }
-document.getElementById("animeSearch").addEventListener("input",renderAnime);
-function renderAll(){
- fill("featured",games.slice(0,6).map(x=>[x[0],x[1],x[2],x[3],"Destaque"]),"Jogo");
- fill("homeApps",apps.slice(0,4).map(x=>[x[0],x[1],x[2],"","Aplicativo"]),"Aplicativo");
- fill("homeCinema",services.slice(0,4).map(x=>[x[0],x[1],x[2],"",x[3]]),"Cinema");
- renderGames();renderApps();renderServices();renderFavorites();
+function addFavorite(name,url){
+ if(!favorites.some(f=>f.url===url)){
+  favorites.push({name,url});
+  localStorage.setItem('ultdevFavorites',JSON.stringify(favorites));
+ }
 }
-renderAll();
+document.body.style.backgroundImage=localStorage.getItem('ultdevBg')||'';
+updateProfile();
 </script>
 </body>
 </html>
