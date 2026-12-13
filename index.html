@@ -2,135 +2,242 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Xbox One Ultdev</title>
 <style>
+:root {
+  --green:#107c10;
+  --neon:#32e632;
+  --bg:#080b08;
+  --panel:#151b15;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#080d09;color:white;font-family:Arial,sans-serif}
-header{background:#101b13;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border-bottom:2px solid #39df65}
-.logo{font-size:25px;font-weight:900;color:#42ed70}
+body{
+  margin:0;background:var(--bg);color:white;
+  font-family:Arial,sans-serif;
+}
+header{
+  background:#101610;padding:18px 20px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap;
+  border-bottom:2px solid var(--green);
+}
+.logo{font-size:23px;font-weight:bold;color:#55ee55}
 nav{display:flex;gap:8px;flex-wrap:wrap}
-button{cursor:pointer;border:0;border-radius:9px;padding:11px 15px;background:#1c3022;color:white;font-weight:bold}
-button.active,button:hover{background:#43df6a;color:#071009}
-main{padding:28px 5%;max-width:1100px;margin:auto}
-.hero{background:linear-gradient(120deg,#153c22,#101712);padding:30px;border-radius:18px;margin-bottom:25px}
-h1{font-size:clamp(27px,5vw,44px);margin:5px 0;color:#54ed7b}
-h2{color:#54ed7b}
-.muted{color:#b7c8ba}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.card{background:#142019;border:1px solid #294832;border-radius:15px;padding:18px;min-height:145px}
-.card h3{margin:8px 0}
-.card p{color:#b7c8ba;font-size:14px}
-.card button{margin:5px 5px 0 0}
-input{width:100%;padding:13px;border-radius:9px;border:1px solid #41634a;background:#101812;color:white;margin:10px 0 18px}
-section{display:none}
-section.show{display:block}
-footer{text-align:center;color:#9bad9e;padding:25px;border-top:1px solid #294832;margin-top:35px}
-.small{font-size:12px;color:#9bad9e}
+button{
+  background:#202820;color:white;border:1px solid #344434;
+  padding:11px 15px;border-radius:5px;cursor:pointer;
+}
+button:hover,.active{background:var(--green)}
+main{padding:20px;max-width:1200px;margin:auto}
+.hero{
+  padding:35px 22px;border-radius:12px;
+  background:linear-gradient(110deg,#073b0b,#101510 75%);
+  border:1px solid #246b24;margin-bottom:25px;
+}
+.hero h1{font-size:clamp(28px,6vw,48px);margin:0 0 10px}
+.hero p{color:#d0dfd0}
+h2{color:#62ed62;margin-top:30px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
+}
+.card{
+  background:var(--panel);border:1px solid #293729;
+  border-radius:9px;overflow:hidden;
+}
+.cover{
+  height:125px;display:flex;align-items:center;
+  justify-content:center;font-size:48px;
+  background:linear-gradient(135deg,#174817,#101510);
+}
+.info{padding:14px}
+.info h3{margin:0 0 8px}
+.info p{color:#b9c6b9;font-size:14px;min-height:36px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions a{
+  display:inline-block;text-decoration:none;color:white;
+  background:var(--green);padding:10px 12px;
+  border-radius:5px;font-size:13px;
+}
+.actions a.secondary{background:#303a30}
+section{scroll-margin-top:15px}
+input{
+  width:100%;padding:13px;border-radius:6px;
+  border:1px solid #405040;background:#151b15;
+  color:white;margin:12px 0;
+}
+footer{
+  margin-top:35px;padding:25px;text-align:center;
+  color:#aab6aa;border-top:1px solid #293729;
+}
+.hidden{display:none}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">XBOX ONE ULTDEV</div>
+  <div class="logo">◉ XBOX ONE ULTDEV</div>
   <nav>
-    <button class="active" onclick="showPage('home',this)">Início</button>
-    <button onclick="showPage('games',this)">Jogos</button>
-    <button onclick="showPage('music',this)">Músicas</button>
-    <button onclick="showPage('favorites',this)">Favoritos</button>
-    <button onclick="showPage('credits',this)">Créditos</button>
+    <button onclick="go('inicio')">Início</button>
+    <button onclick="go('gamepass')">Game Pass</button>
+    <button onclick="go('gratis')">Grátis</button>
+    <button onclick="go('minecraft')">Minecraft</button>
+    <button onclick="go('musica')">Spotify</button>
   </nav>
 </header>
+
 <main>
-<section id="home" class="show">
-  <div class="hero">
-    <p class="muted">SUA CENTRAL DE ENTRETENIMENTO</p>
-    <h1>Bem-vindo ao Ultdev!</h1>
-    <p>Seus jogos e músicas em um só lugar.</p>
-    <button onclick="showPage('games')">Explorar jogos</button>
-    <button onclick="showPage('music')">Abrir músicas</button>
-  </div>
-  <h2>Em destaque</h2>
-  <div class="grid">
-    <div class="card"><h3>🎮 Minecraft Java</h3><p>Abra pelo launcher compatível instalado no Android.</p><button onclick="openApp('net.kdt.pojavlaunch','https://pojavlauncherteam.github.io/')">Abrir</button></div>
-    <div class="card"><h3>⛏️ Minecraft Bedrock</h3><p>Abra o Minecraft instalado no aparelho.</p><button onclick="openApp('com.mojang.minecraftpe','https://www.minecraft.net/')">Abrir</button></div>
-    <div class="card"><h3>🎵 Spotify</h3><p>Ouça suas músicas pelo aplicativo ou site oficial.</p><button onclick="window.open('https://open.spotify.com/','_blank')">Abrir Spotify</button></div>
-  </div>
+<section class="hero" id="inicio">
+  <h1>SEU UNIVERSO GAMER</h1>
+  <p>Jogos, nuvem, Minecraft e música em um só lugar.</p>
+  <button onclick="go('gratis')">Explorar jogos grátis</button>
+  <button onclick="go('gamepass')">Conhecer Game Pass</button>
 </section>
 
-<section id="games">
-  <h2>🎮 Minha biblioteca</h2>
-  <input id="search" placeholder="Pesquisar jogos..." oninput="filterGames()">
-  <div class="grid" id="gameList">
-    <div class="card game"><h3>Minecraft Java Edition</h3><p>Launcher Android compatível necessário.</p><button onclick="openApp('net.kdt.pojavlaunch','https://pojavlauncherteam.github.io/')">Abrir</button><button onclick="favorite('Minecraft Java Edition')">♡ Favoritar</button></div>
-    <div class="card game"><h3>Minecraft Bedrock Edition</h3><p>Aplicativo oficial necessário.</p><button onclick="openApp('com.mojang.minecraftpe','https://www.minecraft.net/')">Abrir</button><button onclick="favorite('Minecraft Bedrock Edition')">♡ Favoritar</button></div>
-    <div class="card game"><h3>Roblox</h3><p>Entre no Roblox pelo Android.</p><button onclick="openApp('com.roblox.client','https://www.roblox.com/')">Abrir</button><button onclick="favorite('Roblox')">♡ Favoritar</button></div>
-  </div>
+<input id="search" placeholder="Pesquisar jogos..." oninput="searchGames()">
+
+<section id="destaque">
+<h2>🔥 Destaque: Fortnite</h2>
+<div class="grid">
+  <article class="card">
+    <div class="cover">🎯</div>
+    <div class="info">
+      <h3>Fortnite</h3>
+      <p>Entre no mundo de Fortnite e jogue online.</p>
+      <div class="actions">
+        <a href="https://www.fortnite.com/" target="_blank">Site oficial</a>
+        <a href="https://www.xbox.com/play" target="_blank">Jogar na nuvem</a>
+      </div>
+    </div>
+  </article>
+</div>
 </section>
 
-<section id="music">
-  <h2>🎵 Música</h2>
-  <div class="card">
-    <h3>Spotify</h3>
-    <p>Abra o Spotify para ouvir suas playlists e músicas.</p>
-    <button onclick="window.open('https://open.spotify.com/','_blank')">Abrir Spotify</button>
-    <button onclick="favorite('Spotify')">♡ Favoritar Spotify</button>
-  </div>
-  <p class="muted">O Ultdev não altera assinaturas nem remove anúncios do Spotify.</p>
-  <h2>❤️ Músicas favoritas</h2>
-  <div id="musicFavs" class="grid"></div>
-  <p class="small">Adicione o Spotify aos favoritos para encontrá-lo aqui.</p>
+<section id="gamepass">
+<h2>🟩 Xbox Game Pass</h2>
+<p>Explore jogos incluídos nos planos disponíveis. A assinatura pode ser necessária.</p>
+<div class="grid">
+  <article class="card">
+    <div class="cover">🎮</div>
+    <div class="info">
+      <h3>Biblioteca Game Pass</h3>
+      <p>Consulte os jogos disponíveis no catálogo oficial.</p>
+      <div class="actions">
+        <a href="https://www.xbox.com/xbox-game-pass/games" target="_blank">Ver catálogo</a>
+      </div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="cover">☁️</div>
+    <div class="info">
+      <h3>Xbox Cloud Gaming</h3>
+      <p>Confira os jogos e as condições para jogar na nuvem.</p>
+      <div class="actions">
+        <a href="https://www.xbox.com/play" target="_blank">Abrir Cloud Gaming</a>
+      </div>
+    </div>
+  </article>
+</div>
 </section>
 
-<section id="favorites">
-  <h2>❤️ Meus favoritos</h2>
-  <div id="favList" class="grid"></div>
-  <p class="muted" id="emptyFav">Você ainda não favoritou nada.</p>
+<section id="gratis">
+<h2>🆓 Jogos grátis</h2>
+<p>Jogos gratuitos para conhecer. Alguns precisam de instalação ou conta.</p>
+<div class="grid">
+  <article class="card game">
+    <div class="cover">🎯</div>
+    <div class="info">
+      <h3>Fortnite</h3><p>Batalhas e construção.</p>
+      <div class="actions"><a href="https://www.fortnite.com/" target="_blank">Jogar / site oficial</a></div>
+    </div>
+  </article>
+  <article class="card game">
+    <div class="cover">🚗</div>
+    <div class="info">
+      <h3>Rocket League</h3><p>Futebol com carros.</p>
+      <div class="actions"><a href="https://www.rocketleague.com/" target="_blank">Site oficial</a></div>
+    </div>
+  </article>
+  <article class="card game">
+    <div class="cover">🧱</div>
+    <div class="info">
+      <h3>Roblox</h3><p>Milhares de experiências.</p>
+      <div class="actions"><a href="https://www.roblox.com/" target="_blank">Jogar</a></div>
+    </div>
+  </article>
+  <article class="card game">
+    <div class="cover">🍬</div>
+    <div class="info">
+      <h3>Fall Guys</h3><p>Desafios e obstáculos divertidos.</p>
+      <div class="actions"><a href="https://www.fallguys.com/" target="_blank">Site oficial</a></div>
+    </div>
+  </article>
+</div>
 </section>
 
-<section id="credits">
-  <h2>👑 Donos do projeto</h2>
-  <div class="grid">
-    <div class="card"><h3>João Lucas L.R</h3><p>Criador do projeto</p></div>
-    <div class="card"><h3>ChatGPT</h3><p>Assistente de desenvolvimento</p></div>
+<section id="minecraft">
+<h2>⛏️ Minecraft</h2>
+<div class="grid">
+  <article class="card">
+    <div class="cover">☕</div>
+    <div class="info">
+      <h3>Minecraft Java</h3>
+      <p>No Android, use um launcher compatível, como PojavLauncher. É necessário ter o jogo e uma conta compatível.</p>
+      <div class="actions">
+        <a href="https://pojavlauncherteam.github.io/" target="_blank">PojavLauncher</a>
+        <a class="secondary" href="https://www.minecraft.net/" target="_blank">Minecraft oficial</a>
+      </div>
+    </div>
+  </article>
+  <article class="card">
+    <div class="cover">🟩</div>
+    <div class="info">
+      <h3>Minecraft Bedrock</h3>
+      <p>Abra a versão Android instalada no seu celular. A compra pode ser necessária.</p>
+      <div class="actions">
+        <a href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" target="_blank">Ver aplicativo</a>
+      </div>
+    </div>
+  </article>
+</div>
+</section>
+
+<section id="musica">
+<h2>🎵 Spotify</h2>
+<div class="card">
+  <div class="cover">🎧</div>
+  <div class="info">
+    <h3>Sua área de música</h3>
+    <p>Ouça suas músicas e playlists no Spotify. Entre na sua conta para acessar sua biblioteca.</p>
+    <div class="actions">
+      <a href="https://open.spotify.com/" target="_blank">Abrir Spotify</a>
+    </div>
   </div>
+</div>
+</section>
+
+<section id="favoritos">
+<h2>⭐ Meus favoritos</h2>
+<div id="favorites">Nenhum favorito salvo ainda.</div>
 </section>
 </main>
-<footer> XBOX ONE ULTDEV · Projeto independente · Versão inicial 1.0 </footer>
+
+<footer>
+  XBOX ONE ULTDEV<br>
+  João Lucas L.R — Criador do projeto<br>
+  ChatGPT — Assistente de desenvolvimento
+</footer>
 
 <script>
-function showPage(id,btn){
- document.querySelectorAll('main section').forEach(s=>s.classList.remove('show'));
- document.getElementById(id).classList.add('show');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
- renderFavs();
+function go(id){
+  document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
-function openApp(pkg,url){
- let intent='intent://launch/#Intent;scheme='+pkg+';package='+pkg+';end';
- window.location.href=intent;
- setTimeout(()=>window.open(url,'_blank'),900);
+function searchGames(){
+  const q=document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".game").forEach(card=>{
+    card.classList.toggle("hidden",!card.innerText.toLowerCase().includes(q));
+  });
 }
-function getFavs(){try{return JSON.parse(localStorage.getItem('ultdevFavs')||'[]')}catch(e){return []}}
-function favorite(name){
- let a=getFavs();
- if(!a.includes(name))a.push(name);else a=a.filter(x=>x!==name);
- localStorage.setItem('ultdevFavs',JSON.stringify(a));
- renderFavs();
-}
-function renderFavs(){
- let a=getFavs();
- let list=document.getElementById('favList');
- let music=document.getElementById('musicFavs');
- if(list)list.innerHTML=a.map(x=>'<div class="card"><h3>❤️ '+x+'</h3><button onclick="favorite('+JSON.stringify(x)+')">Remover</button></div>').join('');
- if(music)music.innerHTML=a.filter(x=>x.toLowerCase().includes('spotify')).map(x=>'<div class="card"><h3>🎵 '+x+'</h3><button onclick="window.open(\'https://open.spotify.com/\',\'_blank\')">Abrir Spotify</button></div>').join('');
- let empty=document.getElementById('emptyFav');
- if(empty)empty.style.display=a.length?'none':'block';
-}
-function filterGames(){
- let q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.game').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none');
-}
-renderFavs();
 </script>
 </body>
 </html>
